@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { SmartSurFooterCard } from "./smartsur-footer-card";
 
 function InternacionesIcon({ className }: { className?: string }) {
   return (
@@ -147,6 +148,14 @@ export function AppSidebar({
             <span className="min-w-0 truncate">Calendario</span>
           </Link>
         </nav>
+        <div className="mt-auto px-0.5 pb-4 pt-6">
+          <section
+            aria-label="Información del creador y soporte"
+            className="border-t border-[#e8e0d8] pt-4"
+          >
+            <SmartSurFooterCard options={{ onlyLogo: true }} />
+          </section>
+        </div>
       </aside>
     </>
   );

@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import { LoginForm } from "@/components/auth/login-form";
+import { SmartSurFooterCard } from "@/components/layout/smartsur-footer-card";
 
 export default function LoginPage() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4">
+    <div className="relative flex min-h-screen flex-col overflow-hidden">
       {/* Veterinary paw-print background pattern */}
       <div
         className="absolute inset-0 -z-10"
@@ -14,25 +15,30 @@ export default function LoginPage() {
         }}
       />
 
-      <div className="w-full max-w-[390px] rounded-2xl border border-[#e8e0d8] bg-white/90 p-8 shadow-md backdrop-blur-sm">
-        {/* Logo + brand */}
-        <div className="mb-6 flex flex-col items-center gap-2">
-          <Image
-            src="/only_logo_png.png"
-            alt="VetFichas logo"
-            width={64}
-            height={64}
-            className="object-contain"
-            priority
-          />
-          <h1 className="text-2xl font-bold text-[#5c1838]">VetFichas</h1>
-          <p className="text-sm text-[#777]">Ingresá con tu usuario y contraseña</p>
-        </div>
+      <main className="flex flex-1 items-center justify-center px-4 py-10">
+        <div className="w-full max-w-[390px]">
+          <div className="rounded-2xl border border-[#e8e0d8] bg-white/90 p-8 shadow-md backdrop-blur-sm">
+            {/* Logo + brand */}
+            <div className="mb-6 flex flex-col items-center gap-2">
+              <Image
+                src="/only_logo_png.png"
+                alt="VetFichas logo"
+                width={64}
+                height={64}
+                className="object-contain"
+                priority
+              />
+              <h1 className="text-2xl font-bold text-[#5c1838]">VetFichas</h1>
+              <p className="text-sm text-[#777]">Ingresá con tu usuario y contraseña</p>
+            </div>
 
-        <Suspense fallback={<p className="text-center text-sm text-[#888]">Cargando…</p>}>
-          <LoginForm />
-        </Suspense>
-      </div>
+            <Suspense fallback={<p className="text-center text-sm text-[#888]">Cargando…</p>}>
+              <LoginForm />
+            </Suspense>
+          </div>
+        </div>
+      </main>
+      <SmartSurFooterCard fullWidth className="border-t border-white/10" />
     </div>
   );
 }

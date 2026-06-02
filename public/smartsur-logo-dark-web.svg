@@ -1,0 +1,31 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">SmartSur logo</title>
+  <desc id="desc">Logo tecnologico de SmartSur con una S azul y montanas patagonicas para usar sobre fondo oscuro.</desc>
+  <defs>
+    <linearGradient id="sGradient" x1="325" y1="122" x2="874" y2="474" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38D9FF"/>
+      <stop offset="0.48" stop-color="#1495FF"/>
+      <stop offset="1" stop-color="#0A4FD6"/>
+    </linearGradient>
+    <linearGradient id="textGradient" x1="149" y1="569" x2="1039" y2="569" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.56" stop-color="#F2F7FF"/>
+      <stop offset="0.58" stop-color="#25C9FF"/>
+      <stop offset="1" stop-color="#138CFF"/>
+    </linearGradient>
+    <filter id="softGlow" x="250" y="80" width="700" height="470" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.05 0 0 0 0 0.55 0 0 0 0 1 0 0 0 0.30 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#softGlow)">
+    <path fill="url(#sGradient)" d="M516 116H866L825 168H535C487 168 453 193 453 229C453 267 487 288 535 288H728C820 288 873 338 873 416C873 494 814 545 719 545H330L372 493H719C766 493 800 468 800 429C800 393 768 371 718 371H525C432 371 379 324 379 246C379 168 438 116 516 116Z"/>
+    <path fill="#F8FCFF" d="M337 545L452 434L501 462L602 360L684 445L731 411L833 545H745L687 469L637 505L602 468L524 545H337Z"/>
+    <path fill="#06396F" d="M413 545L493 468L535 491L602 426L660 486L689 466L750 545H679L641 506L600 545H413Z"/>
+    <path fill="#FFFFFF" d="M452 434L501 462L602 360L684 445L731 411L758 446L688 466L659 486L602 426L535 491L493 468L413 545H337L452 434Z" opacity="0.95"/>
+  </g>
+</svg>
