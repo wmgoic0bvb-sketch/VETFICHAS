@@ -99,12 +99,9 @@ export function WrappedStories({
           {story.kind !== "photos" && <Paw className={styles.storyPaw} />}
         </div>
         <p className={styles.storyDemo}>
-          VISTA PREVIA ·{" "}
           {data.source === "snapshot"
-            ? data.snapshotSource === "backup"
-              ? "DATOS REALES DEL BACKUP"
-              : "DATOS REALES"
-            : "DATOS DE EJEMPLO"}
+            ? `${ZOOVET_CLINIC_NAME.toUpperCase()} · NUESTRO AÑO ${data.year}`
+            : "VISTA PREVIA · DATOS DE EJEMPLO"}
         </p>
         <div className={styles.storyControls}>
           <button

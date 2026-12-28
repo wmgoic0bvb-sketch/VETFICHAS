@@ -2,6 +2,7 @@ import { formatWrappedDate, WRAPPED_WEEKDAYS } from "./wrapped-calendar";
 import {
   formatWrappedNumber as number,
   type WrappedPreviewData,
+  WRAPPED_STUDIES_TITLE,
 } from "./wrapped-preview";
 
 export interface WrappedStory {
@@ -49,30 +50,14 @@ function curiosityStories(data: WrappedPreviewData): WrappedStory[] {
 
 function documentStories(data: WrappedPreviewData): WrappedStory[] {
   const facts = data.curiosities;
-  const result: WrappedStory[] = [
-    {
-      id: "files",
-      label: "Cada detalle cuenta",
-      title: "Guardamos sus historias.",
-      value: `${data.source === "snapshot" ? "≥ " : ""}${number(data.filesUploaded)}`,
-      detail: `subidas de archivos identificadas.${data.documentAnalysis ? ` ${number(data.documentAnalysis.pdfFiles)} PDF verificados guardan parte de sus historias.` : facts ? ` Entre los ${number(data.retainedFiles)} archivos conservados, ${number(facts.pdfFiles)} figuran como PDF.` : " Cada estudio, una pieza más de su historia."}`,
-    },
-  ];
+  const result: WrappedStory[] = [];
   if (data.documentAnalysis)
     result.push({
-      id: "pages",
-      label: "Lo que guardan sus historias",
-      title: "Casi mil páginas para conocerlos mejor.",
-      value: number(data.documentAnalysis.pdfPages),
-      detail: `páginas en ${number(data.documentAnalysis.pdfFiles)} PDF. ${number(data.documentAnalysis.hematologyDocuments)} adjuntos con hematología y ${number(data.documentAnalysis.biochemistryDocuments)} con bioquímica, entre otros documentos.`,
-    });
-  if (facts?.busiestUploadDay)
-    result.push({
-      id: "upload-day",
-      label: "Un día a puro archivo",
-      title: "Muchas piezas de sus historias.",
-      value: number(facts.busiestUploadDay.count),
-      detail: `subidas identificadas el ${formatWrappedDate(facts.busiestUploadDay.date)}. El máximo diario registrado.`,
+      id: "studies",
+      label: "Conocer para cuidar",
+      title: WRAPPED_STUDIES_TITLE,
+      value: number(data.documentAnalysis.pdfFiles),
+      detail: `informes y documentos de estudios. ${number(data.documentAnalysis.hematologyDocuments)} de hematología y ${number(data.documentAnalysis.biochemistryDocuments)} de bioquímica, entre otros.`,
     });
   result.push({
     id: "uploader",

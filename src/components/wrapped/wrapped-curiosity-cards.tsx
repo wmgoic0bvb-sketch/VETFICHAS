@@ -2,6 +2,7 @@ import { formatWrappedDate, WRAPPED_WEEKDAYS } from "@/lib/wrapped-calendar";
 import {
   formatWrappedNumber as number,
   type WrappedPreviewData,
+  WRAPPED_STUDIES_TITLE,
 } from "@/lib/wrapped-preview";
 import { Sparkle } from "./wrapped-art";
 import styles from "./wrapped-extras.module.css";
@@ -11,7 +12,6 @@ export function WrappedCuriosityCards({ data }: { data: WrappedPreviewData }) {
   if (!facts) return null;
   const day = facts.busiestRegistrationDay;
   const week = facts.busiestWeekday;
-  const upload = facts.busiestUploadDay;
   return (
     <section
       className={styles.curiosities}
@@ -67,26 +67,18 @@ export function WrappedCuriosityCards({ data }: { data: WrappedPreviewData }) {
             <span>Según la fecha de alta en la app</span>
           </article>
           <article>
-            <p>HISTORIAS EN PDF</p>
+            <p>CONOCER PARA CUIDAR</p>
             <strong>
               {number(data.documentAnalysis?.pdfFiles ?? facts.pdfFiles)}
             </strong>
-            <h3>
-              {data.documentAnalysis
-                ? "archivos PDF verificados"
-                : "adjuntos registrados como PDF"}
-            </h3>
+            <h3>documentos de estudios en PDF</h3>
             <span>De {number(data.retainedFiles)} archivos adjuntos</span>
           </article>
           <article>
-            <p>UN DÍA A PURO ARCHIVO</p>
-            <strong>{upload ? number(upload.count) : "—"}</strong>
-            <h3>subidas identificadas en un día</h3>
-            <span>
-              {upload
-                ? formatWrappedDate(upload.date)
-                : "Sin subidas registradas"}
-            </span>
+            <p>HISTORIAS BIEN ACOMPAÑADAS</p>
+            <strong>{number(facts.patientsWithFiles)}</strong>
+            <h3>pacientes con estudios adjuntos</h3>
+            <span>Más información para seguir cuidándolos</span>
           </article>
         </div>
       </div>
@@ -114,14 +106,12 @@ export function WrappedDocumentInsights({
     >
       <header>
         <div>
-          <p>LO QUE GUARDAN SUS HISTORIAS</p>
-          <h2 id="wrapped-documents-title">
-            Casi mil páginas para conocerlos mejor.
-          </h2>
+          <p>CONOCER PARA CUIDAR</p>
+          <h2 id="wrapped-documents-title">{WRAPPED_STUDIES_TITLE}</h2>
         </div>
         <strong>
-          {number(analysis.pdfPages)}
-          <small>páginas en {number(analysis.pdfFiles)} PDF</small>
+          {number(analysis.pdfFiles)}
+          <small>informes y documentos de estudios</small>
         </strong>
       </header>
       <div className={styles.documentKinds}>
@@ -136,12 +126,7 @@ export function WrappedDocumentInsights({
         <strong>{number(analysis.preanaestheticDocuments)} documentos</strong>{" "}
         incluyen un panel de evaluación preanestésica.
       </p>
-      <footer>
-        Se cuentan documentos adjuntos; un estudio puede tener varios archivos.
-        Hay {number(analysis.pdfFiles - analysis.uniquePdfFiles)} copias
-        idénticas y {number(analysis.mislabelledImages)} imágenes etiquetadas
-        como PDF en el backup.
-      </footer>
+      <footer>Un estudio puede incluir más de un documento.</footer>
     </section>
   );
 }

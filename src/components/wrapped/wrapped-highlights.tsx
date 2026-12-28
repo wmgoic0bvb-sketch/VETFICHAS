@@ -53,15 +53,9 @@ export function WrappedMetrics({ data }: { data: WrappedPreviewData }) {
     },
     {
       kind: "files" as const,
-      value: data.filesUploaded,
-      title:
-        data.source === "snapshot"
-          ? "Subidas de archivos identificadas"
-          : "Archivos subidos",
-      text:
-        data.source === "snapshot"
-          ? `Al menos esta cantidad de subidas; ${number(data.retainedFiles)} archivos siguen en las fichas.`
-          : "Estudios y documentos para seguir cada historia.",
+      value: data.retainedFiles,
+      title: "Documentos de sus estudios",
+      text: "Cada documento ayuda a seguir su historia.",
       tag: "CADA DETALLE CUENTA",
     },
     {

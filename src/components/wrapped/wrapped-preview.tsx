@@ -4,12 +4,10 @@ import { useCallback, useState } from "react";
 import { ZOOVET_CLINIC_NAME } from "@/lib/clinic-branding";
 import {
   getWrappedPreview,
-  formatWrappedNumber as number,
   type WrappedPreviewData,
   WRAPPED_PREVIEW_YEARS,
 } from "@/lib/wrapped-preview";
 import { Sparkle } from "./wrapped-art";
-import { formatWrappedDate } from "@/lib/wrapped-calendar";
 import { WrappedMonthlyChart, WrappedSpecies } from "./wrapped-charts";
 import { WrappedCollage } from "./wrapped-collage";
 import {
@@ -36,17 +34,12 @@ export function WrappedPreview({
 
   return (
     <main className={styles.page}>
-      <div className={styles.previewNotice} role="note">
-        <span />
-        {snapshot
-          ? snapshot.snapshotSource === "backup"
-            ? "Vista previa · Datos reales del backup"
-            : "Vista previa con datos reales"
-          : "Vista previa con datos de ejemplo"}
-        <span className={styles.noticeDetail}>
-          Una propuesta para contar nuestro año.
-        </span>
-      </div>
+      {!snapshot && (
+        <div className={styles.previewNotice} role="note">
+          <span />
+          Vista previa con datos de ejemplo
+        </div>
+      )}
       <header className={styles.pageHeader}>
         <div>
           <p className={styles.sectionKicker}>EL AÑO QUE COMPARTIMOS</p>
@@ -128,11 +121,6 @@ export function WrappedPreview({
           <b>VetFichas Wrapped</b>
         </div>
       </footer>
-      <p className={styles.methodology}>
-        {snapshot
-          ? `${snapshot.snapshotSource === "backup" ? "Backup" : "Datos"}${snapshot.asOf ? (snapshot.snapshotSource === "backup" ? ` del ${new Date(snapshot.asOf).toLocaleString("es-AR", { timeZone: "UTC", dateStyle: "short", timeStyle: "short" })} UTC` : ` al ${formatWrappedDate(snapshot.asOf)}`) : ""} · Se excluyen las dos fichas de prueba. Las subidas incluyen archivos eliminados con registro conservado; ${number(snapshot.unattributedUploads)} no tienen autor identificado. El histórico puede ser incompleto.`
-          : "Prototipo visual · Cifras ilustrativas. Los nombres y reconocimientos son ejemplos; la autoría de las altas aún no está registrada."}
-      </p>
       <WrappedStories data={data} open={storiesOpen} onClose={closeStories} />
     </main>
   );

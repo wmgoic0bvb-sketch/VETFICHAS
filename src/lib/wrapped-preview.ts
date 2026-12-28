@@ -52,6 +52,8 @@ export interface WrappedCuriosities {
   topEditor: { name: string; edits: number; patients: number } | null;
 }
 
+export const WRAPPED_STUDIES_TITLE =
+  "Cientos de estudios para cuidarlos mejor.";
 export const WRAPPED_PREVIEW_YEARS = [2026, 2025, 2024] as const;
 export const WRAPPED_MONTHS = [
   "Ene",
