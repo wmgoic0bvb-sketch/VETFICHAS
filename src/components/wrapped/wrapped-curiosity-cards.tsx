@@ -68,8 +68,14 @@ export function WrappedCuriosityCards({ data }: { data: WrappedPreviewData }) {
           </article>
           <article>
             <p>HISTORIAS EN PDF</p>
-            <strong>{number(facts.pdfFiles)}</strong>
-            <h3>archivos PDF conservados</h3>
+            <strong>
+              {number(data.documentAnalysis?.pdfFiles ?? facts.pdfFiles)}
+            </strong>
+            <h3>
+              {data.documentAnalysis
+                ? "archivos PDF verificados"
+                : "adjuntos registrados como PDF"}
+            </h3>
             <span>De {number(data.retainedFiles)} archivos adjuntos</span>
           </article>
           <article>
@@ -84,6 +90,58 @@ export function WrappedCuriosityCards({ data }: { data: WrappedPreviewData }) {
           </article>
         </div>
       </div>
+    </section>
+  );
+}
+
+export function WrappedDocumentInsights({
+  data,
+}: {
+  data: WrappedPreviewData;
+}) {
+  const analysis = data.documentAnalysis;
+  if (!analysis) return null;
+  const categories = [
+    { label: "Hematología", count: analysis.hematologyDocuments },
+    { label: "Bioquímica", count: analysis.biochemistryDocuments },
+    { label: "Inmunoensayo", count: analysis.immunoassayDocuments },
+    { label: "Cardiología", count: analysis.cardiologyDocuments },
+  ];
+  return (
+    <section
+      className={styles.documentSection}
+      aria-labelledby="wrapped-documents-title"
+    >
+      <header>
+        <div>
+          <p>LO QUE GUARDAN SUS HISTORIAS</p>
+          <h2 id="wrapped-documents-title">
+            Casi mil páginas para conocerlos mejor.
+          </h2>
+        </div>
+        <strong>
+          {number(analysis.pdfPages)}
+          <small>páginas en {number(analysis.pdfFiles)} PDF</small>
+        </strong>
+      </header>
+      <div className={styles.documentKinds}>
+        {categories.map((item) => (
+          <div key={item.label}>
+            <strong>{number(item.count)}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+      <p>
+        <strong>{number(analysis.preanaestheticDocuments)} documentos</strong>{" "}
+        incluyen un panel de evaluación preanestésica.
+      </p>
+      <footer>
+        Se cuentan documentos adjuntos; un estudio puede tener varios archivos.
+        Hay {number(analysis.pdfFiles - analysis.uniquePdfFiles)} copias
+        idénticas y {number(analysis.mislabelledImages)} imágenes etiquetadas
+        como PDF en el backup.
+      </footer>
     </section>
   );
 }

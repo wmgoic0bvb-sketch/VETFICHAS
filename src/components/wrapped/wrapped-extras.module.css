@@ -24,5 +24,18 @@
 .littleFacts article > strong.weekday { font-size: clamp(22px, 2vw, 30px); letter-spacing: -1px; }
 .littleFacts h3 { font-size: 11px; font-weight: 550; }
 .littleFacts article > span { margin-top: 6px; color: #8b7b85; font-size: 9px; }
+.documentSection { margin-top: 18px; padding: 26px; border: 1px solid #d9dece; border-radius: 15px; background: #edf0e5; }
+.documentSection > header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.documentSection header p { color: #747863; font-size: 8px; letter-spacing: 1.5px; }
+.documentSection h2 { margin-top: 9px; max-width: 380px; color: #3e4532; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.8px; }
+.documentSection header > strong { color: #5e694b; font-size: 48px; font-weight: 600; letter-spacing: -2px; text-align: right; line-height: 1.1; }
+.documentSection small { display: block; margin-top: 6px; color: #747863; font-size: 10px; font-weight: 400; letter-spacing: 0; }
+.documentKinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 24px; padding-top: 21px; border-top: 1px solid #d7ddca; }
+.documentKinds > div { display: flex; flex-direction: column; gap: 4px; }
+.documentKinds strong { color: #4c583e; font-size: 27px; font-weight: 600; letter-spacing: -.7px; }
+.documentKinds span { color: #747863; font-size: 10px; }
+.documentSection > p { margin-top: 20px; color: #6d755e; font-size: 11px; line-height: 1.6; }
+.documentSection > footer { margin-top: 11px; color: #747863; font-size: 9px; line-height: 1.8; }
+@media (max-width: 600px) { .documentSection { padding: 22px; } .documentSection > header { flex-direction: column; align-items: flex-start; gap: 16px; } .documentSection header > strong { text-align: left; } .documentSection h2 { font-size: 24px; } .documentKinds { grid-template-columns: 1fr 1fr; gap: 18px; } }
 @media (max-width: 980px) { .factsGrid { grid-template-columns: 1fr; } .namesCard ol { max-width: 360px; } }
 @media (max-width: 600px) { .littleFacts { gap: 11px; } .littleFacts article { padding: 18px 15px; min-height: 157px; } .littleFacts article > p { font-size: 7px; letter-spacing: .8px; } .littleFacts article > strong.weekday { font-size: 24px; } .littleFacts h3 { font-size: 10px; } .littleFacts article > span { font-size: 8px; } .curiosities > header > h2 { font-size: 21px; } }

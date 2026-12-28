@@ -1,8 +1,9 @@
 /** Snapshot de solo lectura: consultas, fechas, autoría, nombres y fotos. Sin edades. */
 import { loadEnvConfig } from "@next/env";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { buildWrappedSnapshot } from "../src/lib/wrapped-snapshot";
+import { validateWrappedDocumentAnalysis } from "../src/lib/wrapped-documents";
 import { readWrappedBackup, readWrappedMongo } from "./wrapped-source";
 
 const { values } = parseArgs({
@@ -10,6 +11,7 @@ const { values } = parseArgs({
     year: { type: "string", default: "2026" },
     "exclude-first": { type: "string", default: "0" },
     backup: { type: "string" },
+    "document-analysis": { type: "string" },
     out: { type: "string" },
   },
 });
@@ -43,6 +45,15 @@ async function main() {
     excludedPatientIds,
     year,
   });
+  if (values["document-analysis"]) {
+    const analysis: unknown = JSON.parse(
+      await readFile(values["document-analysis"], "utf8"),
+    );
+    snapshot.documentAnalysis = validateWrappedDocumentAnalysis(
+      analysis,
+      snapshot,
+    );
+  }
   const json = JSON.stringify(snapshot, null, 2);
   if (values.out) await writeFile(values.out, json, { mode: 0o600 });
   console.log(json);

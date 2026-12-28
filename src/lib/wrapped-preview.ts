@@ -6,6 +6,7 @@ export interface WrappedPreviewData {
   snapshotSource?: "backup" | "database";
   curiosities?: WrappedCuriosities;
   portraits?: WrappedPortrait[];
+  documentAnalysis?: WrappedDocumentAnalysis;
   firstPatient: { name: string; date: string } | null;
   filesUploaded: number;
   retainedFiles: number;
@@ -24,6 +25,20 @@ export interface WrappedPortrait {
   id: string;
   name: string;
   url: string;
+}
+
+export interface WrappedDocumentAnalysis {
+  sourceBackupCreatedAt: string;
+  labelledPdfFiles: number;
+  pdfFiles: number;
+  pdfPages: number;
+  uniquePdfFiles: number;
+  mislabelledImages: number;
+  hematologyDocuments: number;
+  biochemistryDocuments: number;
+  immunoassayDocuments: number;
+  cardiologyDocuments: number;
+  preanaestheticDocuments: number;
 }
 
 export interface WrappedCuriosities {

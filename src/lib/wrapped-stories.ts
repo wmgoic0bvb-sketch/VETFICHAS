@@ -55,9 +55,17 @@ function documentStories(data: WrappedPreviewData): WrappedStory[] {
       label: "Cada detalle cuenta",
       title: "Guardamos sus historias.",
       value: `${data.source === "snapshot" ? "≥ " : ""}${number(data.filesUploaded)}`,
-      detail: `subidas de archivos identificadas.${facts ? ` Entre los ${number(data.retainedFiles)} archivos conservados, ${number(facts.pdfFiles)} son PDF.` : " Cada estudio, una pieza más de su historia."}`,
+      detail: `subidas de archivos identificadas.${data.documentAnalysis ? ` ${number(data.documentAnalysis.pdfFiles)} PDF verificados guardan parte de sus historias.` : facts ? ` Entre los ${number(data.retainedFiles)} archivos conservados, ${number(facts.pdfFiles)} figuran como PDF.` : " Cada estudio, una pieza más de su historia."}`,
     },
   ];
+  if (data.documentAnalysis)
+    result.push({
+      id: "pages",
+      label: "Lo que guardan sus historias",
+      title: "Casi mil páginas para conocerlos mejor.",
+      value: number(data.documentAnalysis.pdfPages),
+      detail: `páginas en ${number(data.documentAnalysis.pdfFiles)} PDF. ${number(data.documentAnalysis.hematologyDocuments)} adjuntos con hematología y ${number(data.documentAnalysis.biochemistryDocuments)} con bioquímica, entre otros documentos.`,
+    });
   if (facts?.busiestUploadDay)
     result.push({
       id: "upload-day",

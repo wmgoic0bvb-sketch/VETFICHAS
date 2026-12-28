@@ -12,7 +12,10 @@ import { Sparkle } from "./wrapped-art";
 import { formatWrappedDate } from "@/lib/wrapped-calendar";
 import { WrappedMonthlyChart, WrappedSpecies } from "./wrapped-charts";
 import { WrappedCollage } from "./wrapped-collage";
-import { WrappedCuriosityCards } from "./wrapped-curiosity-cards";
+import {
+  WrappedCuriosityCards,
+  WrappedDocumentInsights,
+} from "./wrapped-curiosity-cards";
 import { WrappedHero, WrappedMetrics } from "./wrapped-highlights";
 import { WrappedMilestones } from "./wrapped-milestones";
 import { WrappedStories } from "./wrapped-stories";
@@ -96,6 +99,7 @@ export function WrappedPreview({
           <span>ENERO — DICIEMBRE {year}</span>
         </div>
         <WrappedMetrics data={data} />
+        <WrappedDocumentInsights data={data} />
         <div className={styles.chartGrid}>
           <WrappedMonthlyChart data={data} />
           <WrappedSpecies data={data} />
