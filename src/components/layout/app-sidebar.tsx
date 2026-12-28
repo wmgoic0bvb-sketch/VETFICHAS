@@ -85,6 +85,7 @@ export function AppSidebar({
   const pacientesActive =
     pathname === "/" || pathname.startsWith("/patient/");
   const calendarioActive = pathname === "/calendario";
+  const wrappedActive = pathname === "/wrapped";
 
   useEffect(() => {
     onClose();
@@ -146,6 +147,27 @@ export function AppSidebar({
           >
             <CalendarioIcon className="h-[22px] w-[22px] shrink-0" />
             <span className="min-w-0 truncate">Calendario</span>
+          </Link>
+          <Link
+            href="/wrapped"
+            className={wrappedActive ? activeClass : inactiveClass}
+            aria-current={wrappedActive ? "page" : undefined}
+            onClick={onClose}
+          >
+            <svg
+              className="h-[22px] w-[22px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden
+            >
+              <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" />
+            </svg>
+            <span className="min-w-0 truncate">Wrapped</span>
+            <span className="ml-auto rounded bg-[#eee4f2] px-1.5 py-0.5 text-[9px] text-[#765784]">
+              Preview
+            </span>
           </Link>
         </nav>
         <div className="mt-auto px-0.5 pb-4 pt-6">
