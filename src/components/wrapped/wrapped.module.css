@@ -113,6 +113,10 @@
 .storySparkle { position: absolute; top: 6px; right: 9px; width: 28px; color: #e4bc70; }
 .storyPaw { width: 36px; height: 36px; margin-top: 24px; color: #c5cdb0; transform: rotate(-15deg); }
 .storyDemo { margin-top: 12px; text-align: center; color: #c6a8bb; font-size: 8px; letter-spacing: 1.8px; }
+.storySummary { max-width: 330px; margin: 17px 0 0; padding: 12px 15px; border: 1px solid #8d6b813f; border-radius: 10px; background: #ffffff08; }
+.storySummary > p { color: #cfb4c5; font-size: 11px; line-height: 1.6; }
+.storySummary > a { display: block; margin-top: 7px; color: #e3c7f3; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.storySummary > a:focus-visible { outline: 3px solid #e4bc70; outline-offset: 3px; }
 .storyControls { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 21px; }
 .storyControls button { padding: 10px 12px; border-radius: 9px; background: #ffffff14; font-size: 12px; }
 .storyControls button:disabled { opacity: .35; cursor: not-allowed; }

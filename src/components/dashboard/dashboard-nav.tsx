@@ -5,6 +5,8 @@ import Link from "next/link";
 import { signOut, useSession } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 import { NavNotificationsBell } from "@/components/dashboard/nav-notifications-bell";
+import { WrappedNavButton } from "@/components/wrapped/wrapped-nav-button";
+import styles from "./dashboard-nav.module.css";
 
 function UserIcon() {
   return (
@@ -88,7 +90,7 @@ export function DashboardNav({
   const isAdmin = session?.user?.role === "admin";
 
   return (
-    <header className="sticky top-0 z-[100] flex h-14 shrink-0 items-center justify-between border-b border-[#e8e0d8] bg-white px-5">
+    <header className={styles.header}>
       <div className="flex min-w-0 shrink-0 items-center gap-1 sm:gap-3">
         {onMobileNavToggle ? (
           <button
@@ -131,7 +133,8 @@ export function DashboardNav({
           </Link>
         ) : null}
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      {userId ? <WrappedNavButton key={userId} userId={userId} /> : null}
+      <div className={styles.actions}>
         {session ? <NavNotificationsBell /> : null}
         {onNewPatient ? (
           <button
@@ -167,7 +170,9 @@ export function DashboardNav({
                   <p className="truncate text-sm font-semibold text-[#1a1a1a]">
                     {session.user.name}
                   </p>
-                  <p className="truncate text-xs text-[#999]">DNI {session.user.dni}</p>
+                  <p className="truncate text-xs text-[#999]">
+                    DNI {session.user.dni}
+                  </p>
                 </div>
               ) : null}
               {isAdmin ? (

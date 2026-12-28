@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ZOOVET_CLINIC_NAME } from "@/lib/clinic-branding";
 import { type WrappedPreviewData } from "@/lib/wrapped-preview";
 import { getWrappedStories } from "@/lib/wrapped-stories";
@@ -12,12 +12,15 @@ export function WrappedStories({
   data,
   open,
   onClose,
+  onShown,
 }: {
   data: WrappedPreviewData;
   open: boolean;
   onClose: () => void;
+  onShown?: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   const [slide, setSlide] = useState(0);
   const stories = getWrappedStories(data);
 
@@ -28,11 +31,12 @@ export function WrappedStories({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     dialog.showModal();
+    onShown?.();
     return () => {
       dialog.close();
       document.body.style.overflow = previousOverflow;
     };
-  }, [open]);
+  }, [open, onShown]);
 
   const move = (direction: number) =>
     setSlide((current) =>
@@ -44,9 +48,14 @@ export function WrappedStories({
     <dialog
       ref={dialogRef}
       className={styles.storyDialog}
-      aria-labelledby="wrapped-story-title"
-      onCancel={onClose}
-      onClose={onClose}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClose={() => {
+        if (!dialogRef.current?.open) onClose();
+      }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -85,7 +94,7 @@ export function WrappedStories({
         >
           <Sparkle className={styles.storySparkle} />
           <p className={styles.eyebrow}>{story.label}</p>
-          <h2 id="wrapped-story-title">{story.title}</h2>
+          <h2 id={titleId}>{story.title}</h2>
           {story.kind === "photos" ? (
             <WrappedCollage portraits={data.portraits ?? []} compact />
           ) : (
@@ -96,6 +105,14 @@ export function WrappedStories({
             </strong>
           )}
           <p>{story.detail}</p>
+          {story.summaryUrl && (
+            <div className={styles.storySummary}>
+              <p>Podés volver a ver tu resumen cuando quieras en</p>
+              <a href={story.summaryUrl} onClick={onClose}>
+                vetfichas.vercel.app/wrapp2026 ↗
+              </a>
+            </div>
+          )}
           {story.kind !== "photos" && <Paw className={styles.storyPaw} />}
         </div>
         <p className={styles.storyDemo}>

@@ -1,0 +1,4 @@
+.header { position: sticky; top: 0; z-index: 100; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 56px minmax(0, 1fr); align-items: center; column-gap: 12px; flex-shrink: 0; height: var(--app-header-height, 104px); border-bottom: 1px solid #e8e0d8; padding: 0 12px 6px; background: white; }
+.actions { grid-column: 2; grid-row: 1; display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
+@media (min-width: 640px) { .header { padding-inline: 20px; } }
+@media (min-width: 1024px) { .header { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); column-gap: 20px; height: var(--app-header-height, 56px); padding-block: 0; } .actions { grid-column: 3; } }

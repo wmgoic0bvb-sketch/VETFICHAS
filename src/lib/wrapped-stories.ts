@@ -1,4 +1,5 @@
 import { formatWrappedDate, WRAPPED_WEEKDAYS } from "./wrapped-calendar";
+import { WRAPPED_URL, WRAPPED_YEAR } from "./wrapped-config";
 import {
   formatWrappedNumber as number,
   type WrappedPreviewData,
@@ -12,6 +13,7 @@ export interface WrappedStory {
   value: string;
   detail: string;
   kind?: "photos";
+  summaryUrl?: string;
 }
 
 function curiosityStories(data: WrappedPreviewData): WrappedStory[] {
@@ -121,6 +123,7 @@ export function getWrappedStories(data: WrappedPreviewData): WrappedStory[] {
       : []),
     {
       id: "next",
+      summaryUrl: data.year === WRAPPED_YEAR ? WRAPPED_URL : undefined,
       label: "Gracias por ser parte",
       title: "El próximo capítulo, juntos.",
       value: String(data.year + 1),

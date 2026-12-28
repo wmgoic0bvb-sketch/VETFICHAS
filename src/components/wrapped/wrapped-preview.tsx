@@ -22,7 +22,8 @@ import styles from "./wrapped.module.css";
 
 export function WrappedPreview({
   snapshot,
-}: { snapshot?: WrappedPreviewData } = {}) {
+  onStoriesShown,
+}: { snapshot?: WrappedPreviewData; onStoriesShown?: () => void } = {}) {
   const [year, setYear] = useState<number>(
     snapshot?.year ?? WRAPPED_PREVIEW_YEARS[0],
   );
@@ -121,7 +122,12 @@ export function WrappedPreview({
           <b>VetFichas Wrapped</b>
         </div>
       </footer>
-      <WrappedStories data={data} open={storiesOpen} onClose={closeStories} />
+      <WrappedStories
+        data={data}
+        open={storiesOpen}
+        onClose={closeStories}
+        onShown={onStoriesShown}
+      />
     </main>
   );
 }
