@@ -9,10 +9,14 @@ import {
   WRAPPED_PREVIEW_YEARS,
 } from "@/lib/wrapped-preview";
 import { Sparkle } from "./wrapped-art";
+import { formatWrappedDate } from "@/lib/wrapped-calendar";
 import { WrappedMonthlyChart, WrappedSpecies } from "./wrapped-charts";
+import { WrappedCollage } from "./wrapped-collage";
+import { WrappedCuriosityCards } from "./wrapped-curiosity-cards";
 import { WrappedHero, WrappedMetrics } from "./wrapped-highlights";
-import { formatMilestoneDate, WrappedMilestones } from "./wrapped-milestones";
+import { WrappedMilestones } from "./wrapped-milestones";
 import { WrappedStories } from "./wrapped-stories";
+import { WrappedTabs, type WrappedTab } from "./wrapped-tabs";
 import styles from "./wrapped.module.css";
 
 export function WrappedPreview({
@@ -22,6 +26,7 @@ export function WrappedPreview({
     snapshot?.year ?? WRAPPED_PREVIEW_YEARS[0],
   );
   const [storiesOpen, setStoriesOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<WrappedTab>("year");
   const closeStories = useCallback(() => setStoriesOpen(false), []);
   const data = snapshot ?? getWrappedPreview(year);
   const availableYears = snapshot ? [snapshot.year] : WRAPPED_PREVIEW_YEARS;
@@ -31,7 +36,9 @@ export function WrappedPreview({
       <div className={styles.previewNotice} role="note">
         <span />
         {snapshot
-          ? "Vista previa con un snapshot de datos reales"
+          ? snapshot.snapshotSource === "backup"
+            ? "Vista previa · Datos reales del backup"
+            : "Vista previa con datos reales"
           : "Vista previa con datos de ejemplo"}
         <span className={styles.noticeDetail}>
           Una propuesta para contar nuestro año.
@@ -69,16 +76,39 @@ export function WrappedPreview({
           </button>
         </div>
       </header>
-      <WrappedHero data={data} />
-      <WrappedMilestones data={data} />
-      <div className={styles.sectionHeading}>
-        <h2>Un año que dejó huella.</h2>
-        <span>ENERO — DICIEMBRE {year}</span>
+      <WrappedTabs
+        active={activeTab}
+        onChange={setActiveTab}
+        photoCount={data.portraits?.length ?? 0}
+      />
+      <div
+        id="wrapped-panel-year"
+        role="tabpanel"
+        aria-labelledby="wrapped-tab-year"
+        hidden={activeTab !== "year"}
+        tabIndex={0}
+      >
+        <WrappedHero data={data} />
+        <WrappedMilestones data={data} />
+        <WrappedCuriosityCards data={data} />
+        <div className={styles.sectionHeading}>
+          <h2>Un año que dejó huella.</h2>
+          <span>ENERO — DICIEMBRE {year}</span>
+        </div>
+        <WrappedMetrics data={data} />
+        <div className={styles.chartGrid}>
+          <WrappedMonthlyChart data={data} />
+          <WrappedSpecies data={data} />
+        </div>
       </div>
-      <WrappedMetrics data={data} />
-      <div className={styles.chartGrid}>
-        <WrappedMonthlyChart data={data} />
-        <WrappedSpecies data={data} />
+      <div
+        id="wrapped-panel-photos"
+        role="tabpanel"
+        aria-labelledby="wrapped-tab-photos"
+        hidden={activeTab !== "photos"}
+        tabIndex={0}
+      >
+        <WrappedCollage portraits={data.portraits ?? []} />
       </div>
       <footer className={styles.footer}>
         <Sparkle />
@@ -96,7 +126,7 @@ export function WrappedPreview({
       </footer>
       <p className={styles.methodology}>
         {snapshot
-          ? `Snapshot${snapshot.asOf ? ` al ${formatMilestoneDate(snapshot.asOf)}` : ""} · Se excluyen las dos fichas de prueba. Las subidas incluyen archivos eliminados con registro conservado; ${number(snapshot.unattributedUploads)} no tienen autor identificado. El histórico puede ser incompleto.`
+          ? `${snapshot.snapshotSource === "backup" ? "Backup" : "Datos"}${snapshot.asOf ? (snapshot.snapshotSource === "backup" ? ` del ${new Date(snapshot.asOf).toLocaleString("es-AR", { timeZone: "UTC", dateStyle: "short", timeStyle: "short" })} UTC` : ` al ${formatWrappedDate(snapshot.asOf)}`) : ""} · Se excluyen las dos fichas de prueba. Las subidas incluyen archivos eliminados con registro conservado; ${number(snapshot.unattributedUploads)} no tienen autor identificado. El histórico puede ser incompleto.`
           : "Prototipo visual · Cifras ilustrativas. Los nombres y reconocimientos son ejemplos; la autoría de las altas aún no está registrada."}
       </p>
       <WrappedStories data={data} open={storiesOpen} onClose={closeStories} />

@@ -3,6 +3,9 @@ export interface WrappedPreviewData {
   year: number;
   source?: "snapshot";
   asOf?: string;
+  snapshotSource?: "backup" | "database";
+  curiosities?: WrappedCuriosities;
+  portraits?: WrappedPortrait[];
   firstPatient: { name: string; date: string } | null;
   filesUploaded: number;
   retainedFiles: number;
@@ -15,6 +18,23 @@ export interface WrappedPreviewData {
   dogs: number;
   cats: number;
   monthlyRegistrations: number[];
+}
+
+export interface WrappedPortrait {
+  id: string;
+  name: string;
+  url: string;
+}
+
+export interface WrappedCuriosities {
+  uniqueNames: number;
+  popularNames: { name: string; count: number }[];
+  busiestRegistrationDay: { date: string; count: number } | null;
+  busiestWeekday: { day: number; count: number } | null;
+  busiestUploadDay: { date: string; count: number } | null;
+  pdfFiles: number;
+  patientsWithFiles: number;
+  topEditor: { name: string; edits: number; patients: number } | null;
 }
 
 export const WRAPPED_PREVIEW_YEARS = [2026, 2025, 2024] as const;

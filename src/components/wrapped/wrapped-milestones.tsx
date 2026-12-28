@@ -3,16 +3,8 @@ import {
   type WrappedPreviewData,
 } from "@/lib/wrapped-preview";
 import { Paw, Sparkle } from "./wrapped-art";
+import { formatWrappedDate } from "@/lib/wrapped-calendar";
 import styles from "./wrapped.module.css";
-
-export function formatMilestoneDate(date: string): string {
-  return new Intl.DateTimeFormat("es-AR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "America/Argentina/Buenos_Aires",
-  }).format(new Date(date));
-}
 
 export function WrappedMilestones({ data }: { data: WrappedPreviewData }) {
   return (
@@ -30,7 +22,7 @@ export function WrappedMilestones({ data }: { data: WrappedPreviewData }) {
         </h3>
         <p>
           {data.firstPatient
-            ? `El ${formatMilestoneDate(data.firstPatient.date)} cargamos el primer paciente de la app. Y la historia recién empezaba.`
+            ? `El ${formatWrappedDate(data.firstPatient.date)} cargamos el primer paciente de la app. Y la historia recién empezaba.`
             : "Todavía no hay un primer paciente registrado para este período."}
         </p>
       </article>
@@ -61,13 +53,22 @@ export function WrappedMilestones({ data }: { data: WrappedPreviewData }) {
             "No hay subidas con autor identificado para armar este reconocimiento."
           )}
         </p>
-        <div className={styles.pendingMilestone}>
-          <span>QUIÉN SUMÓ MÁS PACIENTES</span>
-          <p>
-            Este reconocimiento espera su momento: no hay datos de autoría de
-            las altas.
-          </p>
-        </div>
+        {data.curiosities?.topEditor && (
+          <div className={styles.pendingMilestone}>
+            <span>HISTORIAS QUE SIGUEN ACTUALIZÁNDOSE</span>
+            <p>
+              {data.curiosities.topEditor.name}:{" "}
+              <strong>
+                {number(data.curiosities.topEditor.edits)} modificaciones
+              </strong>{" "}
+              registradas en{" "}
+              <strong>
+                {number(data.curiosities.topEditor.patients)} fichas
+              </strong>{" "}
+              distintas.
+            </p>
+          </div>
+        )}
       </article>
     </section>
   );

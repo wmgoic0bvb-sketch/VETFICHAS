@@ -5,6 +5,7 @@ import { ZOOVET_CLINIC_NAME } from "@/lib/clinic-branding";
 import { type WrappedPreviewData } from "@/lib/wrapped-preview";
 import { getWrappedStories } from "@/lib/wrapped-stories";
 import { Paw, Sparkle } from "./wrapped-art";
+import { WrappedCollage } from "./wrapped-collage";
 import styles from "./wrapped.module.css";
 
 export function WrappedStories({
@@ -68,7 +69,7 @@ export function WrappedStories({
         <nav className={styles.storyProgress} aria-label="Historias del año">
           {stories.map((item, index) => (
             <button
-              key={item.label}
+              key={item.id}
               type="button"
               aria-label={`Historia ${index + 1}: ${item.label}`}
               aria-current={index === slide ? "step" : undefined}
@@ -85,18 +86,24 @@ export function WrappedStories({
           <Sparkle className={styles.storySparkle} />
           <p className={styles.eyebrow}>{story.label}</p>
           <h2 id="wrapped-story-title">{story.title}</h2>
-          <strong
-            className={`${styles.storyValue} ${story.value.length > 8 ? styles.storyName : ""}`}
-          >
-            {story.value}
-          </strong>
+          {story.kind === "photos" ? (
+            <WrappedCollage portraits={data.portraits ?? []} compact />
+          ) : (
+            <strong
+              className={`${styles.storyValue} ${story.value.length > 8 ? styles.storyName : ""}`}
+            >
+              {story.value}
+            </strong>
+          )}
           <p>{story.detail}</p>
-          <Paw className={styles.storyPaw} />
+          {story.kind !== "photos" && <Paw className={styles.storyPaw} />}
         </div>
         <p className={styles.storyDemo}>
           VISTA PREVIA ·{" "}
           {data.source === "snapshot"
-            ? "SNAPSHOT DE DATOS REALES"
+            ? data.snapshotSource === "backup"
+              ? "DATOS REALES DEL BACKUP"
+              : "DATOS REALES"
             : "DATOS DE EJEMPLO"}
         </p>
         <div className={styles.storyControls}>
