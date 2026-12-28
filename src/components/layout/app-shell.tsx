@@ -17,7 +17,7 @@ export function AppShell({
   const toggleMobileNav = useCallback(() => setMobileNavOpen((o) => !o), []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f0eb]">
+    <div className="flex min-h-screen flex-col bg-[#f5f0eb] [--app-header-height:104px] lg:[--app-header-height:56px]">
       <DashboardNav
         onNewPatient={onNewPatient}
         mobileNavOpen={mobileNavOpen}

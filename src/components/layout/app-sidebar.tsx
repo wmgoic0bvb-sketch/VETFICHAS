@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { SmartSurFooterCard } from "./smartsur-footer-card";
+import { WRAPPED_PATH } from "@/lib/wrapped-config";
 
 function InternacionesIcon({ className }: { className?: string }) {
   return (
@@ -84,6 +86,7 @@ export function AppSidebar({
   const pacientesActive =
     pathname === "/" || pathname.startsWith("/patient/");
   const calendarioActive = pathname === "/calendario";
+  const wrappedActive = pathname === WRAPPED_PATH || pathname === "/wrapped";
 
   useEffect(() => {
     onClose();
@@ -103,7 +106,7 @@ export function AppSidebar({
         id="app-sidebar"
         className={[
           "flex w-[200px] shrink-0 flex-col border-r border-[#e8e0d8] bg-white px-2 pt-3",
-          "fixed left-0 top-14 z-[90] h-[calc(100dvh-3.5rem)] transition-transform duration-200 ease-out",
+          "fixed left-0 top-[var(--app-header-height)] z-[90] h-[calc(100dvh-var(--app-header-height))] transition-transform duration-200 ease-out",
           "md:relative md:top-0 md:z-auto md:h-auto md:min-h-0 md:w-[200px] md:translate-x-0 md:transition-none",
           mobileOpen
             ? "translate-x-0"
@@ -146,7 +149,33 @@ export function AppSidebar({
             <CalendarioIcon className="h-[22px] w-[22px] shrink-0" />
             <span className="min-w-0 truncate">Calendario</span>
           </Link>
+          <Link
+            href={WRAPPED_PATH}
+            className={wrappedActive ? activeClass : inactiveClass}
+            aria-current={wrappedActive ? "page" : undefined}
+            onClick={onClose}
+          >
+            <svg
+              className="h-[22px] w-[22px] shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden
+            >
+              <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z" />
+            </svg>
+            <span className="min-w-0 truncate">Wrapped 2026</span>
+          </Link>
         </nav>
+        <div className="mt-auto px-0.5 pb-4 pt-6">
+          <section
+            aria-label="Información del creador y soporte"
+            className="border-t border-[#e8e0d8] pt-4"
+          >
+            <SmartSurFooterCard options={{ onlyLogo: true }} />
+          </section>
+        </div>
       </aside>
     </>
   );
